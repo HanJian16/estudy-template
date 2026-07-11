@@ -10,7 +10,7 @@ Repositorio de estudio para retomar cursos de forma estructurada, usado junto co
 
 ## Algoritmo de arranque (ejecutar SIEMPRE al inicio de la sesión)
 
-**Comando explícito `empezar`:** este algoritmo debe ejecutarse siempre al inicio de la sesión, sin que el usuario tenga que pedirlo. Pero como en la práctica el agente necesita un primer mensaje del usuario para actuar (incluso con este archivo cargado como contexto), `empezar` es la forma explícita y sin ambigüedad de decir "ejecuta el algoritmo de arranque ahora" — útil como primer mensaje al abrir una sesión nueva cuando el usuario no sabe qué escribir, o en cualquier momento para forzar una relectura completa del estado del proyecto (ej. tras cambiar de agente, o si el contexto de la conversación se perdió). Si el usuario escribe `empezar`, ejecuta este algoritmo completo desde el PASO 1 de inmediato.
+**Comando explícito `empezar`** (alias corto: `emp`)**:** este algoritmo debe ejecutarse siempre al inicio de la sesión, sin que el usuario tenga que pedirlo. Pero como en la práctica el agente necesita un primer mensaje del usuario para actuar (incluso con este archivo cargado como contexto), `empezar` (o `emp`) es la forma explícita y sin ambigüedad de decir "ejecuta el algoritmo de arranque ahora" — útil como primer mensaje al abrir una sesión nueva cuando el usuario no sabe qué escribir, o en cualquier momento para forzar una relectura completa del estado del proyecto (ej. tras cambiar de agente, o si el contexto de la conversación se perdió). Si el usuario escribe `empezar` o `emp`, ejecuta este algoritmo completo desde el PASO 1 de inmediato.
 
 > **Por qué sin barra inicial:** este trigger es una palabra suelta (`empezar`), no un comando con `/`. Herramientas como Claude Code interceptan a nivel de la propia interfaz cualquier string que empiece con `/` (ej. `/init`, `/help`, `/clear`) como comando interno de la herramienta, ANTES de que el mensaje le llegue al agente como texto a interpretar — un `/init` escrito por el usuario nunca activaría este algoritmo, porque activaría el `/init` propio de Claude Code (generar/actualizar `CLAUDE.md`) en su lugar. Una palabra sin `/` no puede chocar con eso, ni ahora ni ante comandos internos que la herramienta agregue en el futuro.
 
@@ -41,12 +41,12 @@ PASO 3 — ¿El usuario está invocando un COMANDO RÁPIDO
          Se activa SOLO si escribe forma completa O alias corto de un
          comando listado en:
            - _protocolos/configuracion.md:
-                 "/mostrar configuracion"                (alias: /cfg)
-                 "/activar modo un tema por sesion"      (alias: /cfg +uts)
-                 "/desactivar modo un tema por sesion"   (alias: /cfg -uts)
+                 "mostrar configuracion"                (alias: cfg)
+                 "activar modo un tema por sesion"      (alias: uts on)
+                 "desactivar modo un tema por sesion"   (alias: uts off)
            - _protocolos/utilidades.md:
-                 "/mostrar estado"                       (alias: /estado)
-                 "/generar backup"                       (alias: /backup)
+                 "mostrar estado"                       (alias: estado)
+                 "generar backup"                       (alias: backup)
 
     ├── SÍ
     │     → Lee el protocolo correspondiente y aplica la acción.
@@ -60,7 +60,7 @@ PASO 4 — ¿El usuario está invocando el protocolo de handoff?
          Se activa SOLO si:
            (a) El usuario escribe un comando de _protocolos/handoff.md
                en su forma completa O como alias corto
-               (hoy: "/genera un handoff" / alias "/handoff")
+               (hoy: "generar un handoff" / alias "hndff")
            O
            (b) El usuario pega un bloque cuya PRIMERA línea es
                  === HANDOFF-RESUMEN ===
@@ -378,10 +378,10 @@ estudios/
 │   ├── expansion.md              ← Protocolo para AGREGAR nuevos objetivos (ya hay uno completo)
 │   ├── handoff.md                ← Protocolo de puente entre agentes (texto o voz, cambio de agente)
 │   ├── configuracion.md          ← Comandos para activar/desactivar reglas (ej: un tema por sesión)
-│   └── utilidades.md             ← Comandos rápidos: /mostrar estado, /generar backup
+│   └── utilidades.md             ← Comandos rápidos: mostrar estado, generar backup
 ├── _recursos/
 │   └── herramientas.md           ← Guía detallada de herramientas externas (WolframAlpha, Desmos, etc.) — con protocolo de actualización
-├── _backups/                     ← Backups locales generados con el comando `/backup` (opcional; ignorado por git)
+├── _backups/                     ← Backups locales generados con el comando `backup` (opcional; ignorado por git)
 ├── _plantillas/                  ← Plantillas para generar cursos, clases y archivos
 │   ├── plantilla-objetivo.json
 │   ├── plantilla-configuracion.json
